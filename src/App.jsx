@@ -17,10 +17,16 @@
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 
+
+import EntryCard from './components/EntryCard'
 export default function App() {
   return (
     <main>
       <h1>Personal Diary</h1>
+      
+    <EntryCard title="sunset1" img1="https://picsum.photos/id/237/200/300" date1="12-12-2026"></EntryCard>
+
+
     </main>
   )
 }
