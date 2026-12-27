@@ -7,3 +7,21 @@
 // The entries, rendered newest first. The sorting is a comparator over dates —
 // the agent can write that part with you. Turning the sorted data into cards on
 // the page is the part that is yours.
+import EntryCard from "./EntryCard"
+export default function EntryList({entries})
+{
+
+        const sortedEntries = entries.toSorted((a, b) => b.date1.localeCompare(a.date1))
+ return (
+    <div>
+        {sortedEntries.map((i) => 
+        <EntryCard key={i.date1} title={i.title} 
+                    img1={i.img1} 
+                    date1={i.date1} 
+                    content={i.content} >
+        </EntryCard> )}
+
+    </div>
+  )
+}
+

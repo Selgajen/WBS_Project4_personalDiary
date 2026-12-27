@@ -8,15 +8,15 @@
 // title. Clicking it is what opens the detail modal (FR014), so this component
 // needs some way to say it was clicked.
 
-export default function EntryCard({title,img1,date1}) {
+export default function EntryCard({title,img1,date1,content}) {
   return (
     <div>
       <h2>{title}</h2>
       <img className="diary-image" 
       src={img1} 
       alt="sunset"/>
-
       <p>{date1}</p>
+       <p>{content}</p>
     </div>
 
   )
