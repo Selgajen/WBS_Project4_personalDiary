@@ -24,7 +24,9 @@ export default function App() {
     <main>
       <h1>Personal Diary</h1>
       
-    <EntryCard title="sunset1" img1="https://picsum.photos/id/237/200/300" date1="12-12-2026"></EntryCard>
+    <EntryCard title="sunset1"
+     img1="https://picsum.photos/id/237/200/300" 
+     date1="12-12-2026"></EntryCard>
 
 
     </main>

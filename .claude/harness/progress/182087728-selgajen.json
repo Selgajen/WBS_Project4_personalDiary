@@ -1,0 +1,14 @@
+{
+  "student": "182087728-selgajen",
+  "unlocks": [
+    {
+      "task": "FR013",
+      "at": "2026-12-27T17:35:57.511Z",
+      "route": "written",
+      "branch": "FR013-entry-card",
+      "commits": [
+        "c592e87f9c86a6d6fa823bc8f83f1982cdc27654"
+      ]
+    }
+  ]
+}
