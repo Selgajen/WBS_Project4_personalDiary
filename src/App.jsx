@@ -18,15 +18,39 @@
 // rendered. A refresh should show the same diary, not an empty one.
 
 
-import EntryCard from './components/EntryCard'
+// import EntryCard from './components/EntryCard'
+import EntryList from './components/EntryList';
+
+const entries = [
+  {
+  title: "Title1",
+  img1:"https://picsum.photos/id/237/200/300",
+  date1:"2026-12-25",
+  content: "This is entry for 25 dec"
+},
+
+  {
+  title: "Title2",
+  img1:"https://picsum.photos/id/238/200/300",
+  date1:"2026-12-26",
+  content: "This is entry for 26 dec"
+},
+  {
+  title: "Title3",
+  img1:"https://picsum.photos/id/239/200/300",
+  date1:"2026-12-27",
+  content: "This is entry for 27 dec"
+}
+
+
+];
+
 export default function App() {
   return (
     <main>
       <h1>Personal Diary</h1>
-      
-    <EntryCard title="sunset1"
-     img1="https://picsum.photos/id/237/200/300" 
-     date1="12-12-2026"></EntryCard>
+
+<EntryList entries = {entries}></EntryList>
 
 
     </main>
