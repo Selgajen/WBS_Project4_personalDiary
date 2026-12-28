@@ -13,6 +13,7 @@
 // Something on the page opens the entry-creation modal, and whether that modal
 // is open is held in state rather than in the DOM.
 
+
 // FR012 — Load entries on startup.
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
@@ -20,6 +21,7 @@
 
 // import EntryCard from './components/EntryCard'
 import EntryList from './components/EntryList';
+import { useState } from 'react';
 
 const entries = [
   {
@@ -46,9 +48,15 @@ const entries = [
 ];
 
 export default function App() {
+  const [isAddEntryOpen, setIsAddEntryOpen] = useState(false);
   return (
     <main>
       <h1>Personal Diary</h1>
+      <button onClick= {() => setIsAddEntryOpen(true) } >Add Entry</button>  
+            {isAddEntryOpen && 
+            <div><p>
+              <button onClick={() => setIsAddEntryOpen(false) }>Close</button>
+              New Entry</p></div>}
 
 <EntryList entries = {entries}></EntryList>
 
