@@ -24,7 +24,7 @@ import EntryList from './components/EntryList';
 import { useState } from 'react';
 import EntryForm from './components/EntryForm';
 
-const entries = [
+const exampleEntries = [
   {
   title: "Title1",
   img1:"https://picsum.photos/id/237/200/300",
@@ -50,17 +50,34 @@ const entries = [
 
 export default function App() {
   const [isAddEntryOpen, setIsAddEntryOpen] = useState(false);
-  return (
+  const [entries, setEntries] = useState(exampleEntries);
+  const [message, setMessage] = useState("");
+
+  function addEntry(newEntry)
+  {
+    setEntries([...entries, newEntry]);
+    setIsAddEntryOpen(false);
+    setMessage("Entry saved");
+  }
+
+  function openAddEntry()
+  {
+    setMessage("");
+    setIsAddEntryOpen(true);
+  }
+
+return (
 <main>
     <h1>Personal Diary</h1>
-    <button onClick={() => setIsAddEntryOpen(true)}>Add Entry</button>
+    <button onClick={openAddEntry}>Add Entry</button>
+    {message && <p role="status">{message}</p>}
     {isAddEntryOpen && (
         <div>
             <p>
                 <button onClick={() => setIsAddEntryOpen(false)}>Close</button>
                 New Entry
             </p>
-            <EntryForm></EntryForm>
+            <EntryForm addEntry={addEntry}></EntryForm>
         </div>
     )}
 

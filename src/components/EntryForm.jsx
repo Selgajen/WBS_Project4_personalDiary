@@ -5,13 +5,19 @@ function getToday() {
     return new Date().toLocaleDateString("en-CA");
 }
 
-export default function EntryForm() {
+export default function EntryForm({addEntry}) {
     const [title, setTitle] = useState("");
     const [date1, setDate1] = useState(getToday());
     const [img1, setImg1] = useState("");
     const [content, setContent] = useState("");
+
+    function handleSubmit(e) {
+        e.preventDefault(); // stops the browser from reloading the page
+        addEntry({ title, date1, img1, content });
+    }
+
     return (
-        <form>
+        <form onSubmit={handleSubmit}>
             <div>
                 <label htmlFor="title">Title</label>
                 <input id="title" type="text" value={title} onChange={(e) => setTitle(e.target.value)}/>
@@ -28,6 +34,7 @@ export default function EntryForm() {
                 <label htmlFor="content">Content</label>
                 <textarea id="content" value={content} onChange={(e) => setContent(e.target.value)}/>
             </div>
+            <button type="submit">Save</button>
         </form>
     );
 }
