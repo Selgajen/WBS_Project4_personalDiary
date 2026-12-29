@@ -22,6 +22,7 @@
 // import EntryCard from './components/EntryCard'
 import EntryList from './components/EntryList';
 import { useState } from 'react';
+import EntryForm from './components/EntryForm';
 
 const entries = [
   {
@@ -50,17 +51,21 @@ const entries = [
 export default function App() {
   const [isAddEntryOpen, setIsAddEntryOpen] = useState(false);
   return (
-    <main>
-      <h1>Personal Diary</h1>
-      <button onClick= {() => setIsAddEntryOpen(true) } >Add Entry</button>  
-            {isAddEntryOpen && 
-            <div><p>
-              <button onClick={() => setIsAddEntryOpen(false) }>Close</button>
-              New Entry</p></div>}
+<main>
+    <h1>Personal Diary</h1>
+    <button onClick={() => setIsAddEntryOpen(true)}>Add Entry</button>
+    {isAddEntryOpen && (
+        <div>
+            <p>
+                <button onClick={() => setIsAddEntryOpen(false)}>Close</button>
+                New Entry
+            </p>
+            <EntryForm></EntryForm>
+        </div>
+    )}
 
-<EntryList entries = {entries}></EntryList>
+    <EntryList entries={entries}></EntryList>
+</main>
 
-
-    </main>
   )
 }
