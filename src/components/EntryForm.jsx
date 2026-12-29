@@ -14,7 +14,19 @@ export default function EntryForm({entries, addEntry}) {
 
     function handleSubmit(e) {
         e.preventDefault(); // stops the browser from reloading the page
+        // FR010: all four fields must be filled
 
+        const missing = [];
+        if(!title.trim()) missing.push("Title");
+        if(!date1) missing.push("Date");
+        if(!img1) missing.push("Image URL");
+        if(!content.trim()) missing.push("Content");
+        if(missing.length>0) {
+            setError("Please fill in : " + missing.join(", "));
+            return;
+        }
+
+        
         // FR009: only one entry per date chosen in the form
         const isDateTaken = entries.some((entry) => entry.date1 === date1);
         if (isDateTaken) {
