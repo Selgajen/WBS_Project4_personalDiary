@@ -5,14 +5,23 @@ function getToday() {
     return new Date().toLocaleDateString("en-CA");
 }
 
-export default function EntryForm({addEntry}) {
+export default function EntryForm({entries, addEntry}) {
     const [title, setTitle] = useState("");
     const [date1, setDate1] = useState(getToday());
     const [img1, setImg1] = useState("");
     const [content, setContent] = useState("");
+    const [error, setError] = useState("");
 
     function handleSubmit(e) {
         e.preventDefault(); // stops the browser from reloading the page
+
+        // FR009: only one entry per date chosen in the form
+        const isDateTaken = entries.some((entry) => entry.date1 === date1);
+        if (isDateTaken) {
+            setError("You already have an entry for this day. Please choose another date.");
+            return;
+        }
+
         addEntry({ title, date1, img1, content });
     }
 
@@ -34,6 +43,7 @@ export default function EntryForm({addEntry}) {
                 <label htmlFor="content">Content</label>
                 <textarea id="content" value={content} onChange={(e) => setContent(e.target.value)}/>
             </div>
+            {error && <p role="alert">{error}</p>}
             <button type="submit">Save</button>
         </form>
     );
