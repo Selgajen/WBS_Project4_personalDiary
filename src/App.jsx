@@ -77,7 +77,7 @@ return (
                 <button onClick={() => setIsAddEntryOpen(false)}>Close</button>
                 New Entry
             </p>
-            <EntryForm addEntry={addEntry}></EntryForm>
+            <EntryForm entries={entries} addEntry={addEntry}></EntryForm>
         </div>
     )}
 
