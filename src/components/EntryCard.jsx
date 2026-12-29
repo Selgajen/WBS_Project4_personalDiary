@@ -10,14 +10,13 @@
 
 export default function EntryCard({title,img1,date1,content}) {
   return (
-    <div>
-      <h2>{title}</h2>
-      <img className="diary-image" 
-      src={img1} 
-      alt="sunset"/>
-      <p>{date1}</p>
-       <p>{content}</p>
-    </div>
+<div>
+    <h2>{title}</h2>
+    <img className="diary-image" src={img1} alt="sunset" />
+    <p>{date1}</p>
+    <p>{content}</p>
+</div>
+
 
   )
 }
