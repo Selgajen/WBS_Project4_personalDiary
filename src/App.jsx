@@ -13,76 +13,67 @@
 // Something on the page opens the entry-creation modal, and whether that modal
 // is open is held in state rather than in the DOM.
 
-
 // FR012 — Load entries on startup.
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
 
-
 // import EntryCard from './components/EntryCard'
-import EntryList from './components/EntryList';
-import { useState } from 'react';
-import EntryForm from './components/EntryForm';
-
-const exampleEntries = [
-  {
-  title: "Title1",
-  img1:"https://picsum.photos/id/237/200/300",
-  date1:"2026-12-25",
-  content: "This is entry for 25 dec"
-},
-
-  {
-  title: "Title2",
-  img1:"https://picsum.photos/id/238/200/300",
-  date1:"2026-12-26",
-  content: "This is entry for 26 dec"
-},
-  {
-  title: "Title3",
-  img1:"https://picsum.photos/id/239/200/300",
-  date1:"2026-12-27",
-  content: "This is entry for 27 dec"
-}
-
-
-];
+import EntryList from "./components/EntryList";
+import { useEffect, useState } from "react";
+import EntryForm from "./components/EntryForm";
+import { loadEntries, saveEntries } from "./storage";
 
 export default function App() {
-  const [isAddEntryOpen, setIsAddEntryOpen] = useState(false);
-  const [entries, setEntries] = useState(exampleEntries);
-  const [message, setMessage] = useState("");
+    const [isAddEntryOpen, setIsAddEntryOpen] = useState(false);
+    const [entries, setEntries] = useState([]);
+    const [message, setMessage] = useState("");
 
-  function addEntry(newEntry)
-  {
-    setEntries([...entries, newEntry]);
-    setIsAddEntryOpen(false);
-    setMessage("Entry saved");
-  }
+    const [isLoaded, setIsLoaded] = useState(false);
 
-  function openAddEntry()
-  {
-    setMessage("");
-    setIsAddEntryOpen(true);
-  }
+    // FR012 : to load the entires in local storage
+    useEffect(() => {
+        const data = loadEntries(); //
+        setEntries(data);
+        setIsLoaded(true);
+    }, []);
+    useEffect(() => {
+        if (isLoaded) {
+            saveEntries(entries);
+        }
+    }, [entries, isLoaded]);
 
-return (
-<main>
-    <h1>Personal Diary</h1>
-    <button onClick={openAddEntry}>Add Entry</button>
-    {message && <p role="status">{message}</p>}
-    {isAddEntryOpen && (
-        <div>
-            <p>
-                <button onClick={() => setIsAddEntryOpen(false)}>Close</button>
-                New Entry
-            </p>
-            <EntryForm entries={entries} addEntry={addEntry}></EntryForm>
-        </div>
-    )}
+    function addEntry(newEntry) {
+        setEntries([...entries, newEntry]);
+        setIsAddEntryOpen(false);
+        setMessage("Entry saved");
+    }
 
-    <EntryList entries={entries}></EntryList>
-</main>
+    function openAddEntry() {
+        setMessage("");
+        setIsAddEntryOpen(true);
+    }
 
-  )
+    return (
+        <main>
+            <h1>Personal Diary</h1>
+            <button onClick={openAddEntry}>Add Entry</button>
+            {message && <p role="status">{message}</p>}
+            {isAddEntryOpen && (
+                <div>
+                    <p>
+                        <button onClick={() => setIsAddEntryOpen(false)}>
+                            Close
+                        </button>
+                        New Entry
+                    </p>
+                    <EntryForm
+                        entries={entries}
+                        addEntry={addEntry}
+                    ></EntryForm>
+                </div>
+            )}
+
+            <EntryList entries={entries}></EntryList>
+        </main>
+    );
 }
