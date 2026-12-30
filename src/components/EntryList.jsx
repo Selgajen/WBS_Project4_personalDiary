@@ -8,12 +8,16 @@
 // the agent can write that part with you. Turning the sorted data into cards on
 // the page is the part that is yours.
 import EntryCard from "./EntryCard"
+
+// FR011: shows all entries as a list of cards
 export default function EntryList({entries})
 {
 
+        // FR011: sort by date, newest first (makes a sorted copy)
         const sortedEntries = entries.toSorted((a, b) => b.date1.localeCompare(a.date1))
  return (
     <div>
+        {/* FR011: turn each entry into a card (FR013) */}
         {sortedEntries.map((i) => 
         <EntryCard key={i.date1} title={i.title} 
                     img1={i.img1} 

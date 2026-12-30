@@ -3,6 +3,7 @@
 
 const STORAGE_KEY = "diaryEntries";
 
+// FR012: used when the app opens.
 // Returns the stored entries, or an empty list if nothing is stored yet.
 export function loadEntries() {
     const text = localStorage.getItem(STORAGE_KEY);
