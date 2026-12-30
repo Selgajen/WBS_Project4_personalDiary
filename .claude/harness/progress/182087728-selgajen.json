@@ -27,6 +27,15 @@
       "commits": [
         "ef3c7a5549ca69a58d4933b71f511fb008a8f6d6"
       ]
+    },
+    {
+      "task": "FR012",
+      "at": "2026-12-30T20:39:02.463Z",
+      "route": "written",
+      "branch": "FR012-load-entries",
+      "commits": [
+        "12a2b58eb8a976e864c93f4365f808e4c1281468"
+      ]
     }
   ]
 }
