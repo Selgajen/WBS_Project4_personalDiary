@@ -29,9 +29,7 @@ export default function EntryForm({entries, addEntry}) {
         if(missing.length>0) {
             setError("Please fill in : " + missing.join(", "));
             return;
-        }
-
-        
+        }        
         // FR009: only one entry per date chosen in the form
         const isDateTaken = entries.some((entry) => entry.date1 === date1);
         if (isDateTaken) {
