@@ -92,6 +92,11 @@ export default function App() {
                 </div>
             )}
 
+            {/* FR011: shown instead of cards while the diary is empty */}
+            {isLoaded && entries.length === 0 && (
+                <p>No entries yet. Click "Add Entry" to save your memories.</p>
+            )}
+
             {/* FR011: the cards, newest first (each card is FR013) */}
             <EntryList entries={entries}></EntryList>
         </main>
