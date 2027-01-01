@@ -9,16 +9,15 @@
 // needs some way to say it was clicked.
 
 // FR013: one card; EntryList passes in the values of one entry
-export default function EntryCard({title,img1,date1,content}) {
+export default function EntryCard({title,img1,date1, onClick}) {
   return (
-<div>
+<div onClick={onClick}>
     {/* FR013: title, preview image and date */}
     <h2>{title}</h2>
-    <img className="diary-image" src={img1} alt="sunset" />
+    <img className="diary-image" src={img1} alt={title} />
     <p>{date1}</p>
 
-    {/* FR014: the content moves to the full entry view once that is built */}
-    <p>{content}</p>
+
 </div>
 
 

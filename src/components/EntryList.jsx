@@ -10,7 +10,7 @@
 import EntryCard from "./EntryCard";
 
 // FR011: shows all entries as a list of cards
-export default function EntryList({ entries }) {
+export default function EntryList({ entries, onSelect }) {
     // FR011: sort by date, newest first (makes a sorted copy)
     const sortedEntries = entries.toSorted((a, b) =>
         b.date1.localeCompare(a.date1),
@@ -19,12 +19,12 @@ export default function EntryList({ entries }) {
         <div>
             {/* FR011: turn each entry into a card (FR013) */}
             {sortedEntries.map((i) => (
-                <EntryCard
+                <EntryCard 
+                    onClick={() => onSelect(i)}
                     key={i.date1}
                     title={i.title}
                     img1={i.img1}
                     date1={i.date1}
-                    content={i.content}
                 ></EntryCard>
             ))}
         </div>
